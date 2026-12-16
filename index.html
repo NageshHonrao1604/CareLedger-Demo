@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>CareLedger · Digital signature simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/ethers.umd.min.js"></script>
+  <script defer src="ledger.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="33" height="36" viewBox="0 0 34 38" aria-hidden="true">
+        <path fill="#087761" d="M17 1 32 6V17Q32 30 17 37Q2 30 2 17V6Z"/>
+        <path fill="white" d="M14.5 9h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/>
+      </svg>CareLedger
+    </div>
+    <nav aria-label="Navigation">
+      <button data-page="simulation">Simulation</button>
+      <button data-page="audit">Audit trail</button>
+      <button data-page="tests">Security tests</button>
+    </nav>
+    <span class="local">Local only</span>
+    <button id="reset" data-action="reset">Reset</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to run the local simulation.</noscript>
+  <div id="error" role="alert" hidden></div>
+  <div id="screen"></div>
+  <footer>Fictional records and credits. Closing or refreshing this tab clears the simulation.
+    <button class="link" data-action="guide">How it works</button>
+  </footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="line"><h2 id="dialog-title"></h2><button class="icon" id="close" aria-label="Close">×</button></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>
